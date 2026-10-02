@@ -1,0 +1,65 @@
+result_name: Expanded Watkins + DCLDE 2011 run (recording-level leakage; not a performance estimate)
+benchmark_type: expanded_watkins_dclde
+
+manifest: data/manifest_dclde2011_candidates.yaml
+splits: data/splits/seed_20260515_dclde2011_candidates.csv
+run_id: primary_template_gbdt_ensemble_equal
+seed: 20260515
+folds: 5
+max_per_class: 500
+
+expected_metrics:
+  accuracy: 0.9574
+  precision_macro: 0.9357
+  recall_macro: 0.9207
+  f1_macro: 0.9252
+tolerance: 0.001
+
+expected_metrics_full_precision:
+  accuracy: 0.9573719042169093
+  precision_macro: 0.9357466806581893
+  recall_macro: 0.9207280814301134
+  f1_macro: 0.9251579583107636
+
+config_hash_expected: "57806a92"
+n_samples_expected: 1454
+
+lock_file: outputs/reports/expanded_result_lock.md
+lock_file_size_bytes: 6884
+lock_file_mtime: "2026-05-17 19:13:19"  # recorded on the original machine; not used when lock_file_sha256 is set
+lock_file_sha256: 06be75864ab3f0ca0cdf238cd482b9784bd5b7248ad473aafa816bde658fb8df
+
+output_subtree: outputs/reproduce_expanded_dclde/
+
+dataset_caveat: |
+  This is the EXPANDED Watkins + DCLDE 2011 candidate manifest
+  (1454 records). DCLDE 2011 dev clips supplement only 3 of 8 classes
+  (spinner_dolphin, common_dolphin, melon_headed_whale); the other 5
+  Watkins classes (striped, clymene, long_finned, short_finned,
+  white_sided) keep their original Watkins HF counts. The 0.9574
+  number is NOT a Watkins-only number. It is also NOT a valid
+  generalisation estimate: the DCLDE clips are 4 s windows cut from
+  15 source recordings and were assigned to folds per window, so
+  every source recording has windows in both training and test folds.
+
+required_source_summary: |
+  - Watkins HF Best-of 565 clips (same clips; folds re-drawn, not the
+    locked fold file)
+  - DCLDE 2011 development clips for spinner/common/melon-headed only
+    (889 unique clips after waveform-hash dedup against HF mirror)
+  - Total: 1454 clips, 8 classes, 5-fold CV with a fixed random fold per
+    clip (not grouped by source recording)
+
+forbidden_claims:
+  - This result must NOT be described as a Watkins-only result.
+  - This result must NOT be cited as a performance estimate, because windows
+    from the same DCLDE source recording span training and test folds.
+  - This result must NOT be cited as the headline result for the
+    closed 8-class Watkins benchmark — that is the Watkins-only
+    canonical lock (0.8766) at outputs/reports/final_result_lock.md.
+  - The DCLDE supplement covers 3/8 classes only; do not describe it
+    as a full 8-class data expansion.
+  - DCLDE 2011 clips were cut by per-file species label + 4 s energy-
+    thresholded sliding window; not per-whistle contour ground truth.
+
+audit_pointer: outputs/reports/expanded_reproducibility_audit.md

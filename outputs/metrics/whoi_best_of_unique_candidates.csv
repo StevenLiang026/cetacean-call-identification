@@ -1,0 +1,9 @@
+code,wayback_file,decision,reason
+BD15L,7100100C.wav,duplicate_of_hf,waveform-hash match to spinner_dolphin__00012.wav
+BD15C,58011001.wav,duplicate_of_hf,waveform-hash match to striped_dolphin__00038.wav
+BD15B,83006001.wav,duplicate_of_hf,waveform-hash match to clymene_dolphin__00058.wav
+BE3C,54024001.wav,duplicate_of_hf,waveform-hash match to long_finned_pilot_whale__00020.wav
+BE3D,57021001.wav,duplicate_of_hf,waveform-hash match to short_finned_pilot_whale__00035.wav
+BD10A,91012003.wav,duplicate_of_hf,waveform-hash match to melon_headed_whale__00058.wav
+BD6A,61072004.wav,duplicate_of_hf,waveform-hash match to white_sided_dolphin__00049.wav
+BD3B,5801400J.wav,duplicate_of_hf,waveform-hash match to common_dolphin__00036.wav

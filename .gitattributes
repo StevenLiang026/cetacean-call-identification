@@ -1,0 +1,4 @@
+# The two lock files are verified by size and SHA-256 recorded in configs/*.yaml.
+# Keep their bytes (LF line ends) exactly as committed, also under core.autocrlf=true.
+outputs/reports/final_result_lock.md -text
+outputs/reports/expanded_result_lock.md -text

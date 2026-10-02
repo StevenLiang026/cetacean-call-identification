@@ -1,0 +1,9 @@
+target_code,target_class,whoi_url,whoi_live_status,wayback_snapshot_found,decision
+BD15L,spinner_dolphin,https://cis.whoi.edu/science/B/whalesounds/masterFiles.cfm?MY=-1&SP=BD15L,302_to_maintenance,no,cannot_enumerate_master_tapes
+BD15C,striped_dolphin,https://cis.whoi.edu/science/B/whalesounds/masterFiles.cfm?MY=-1&SP=BD15C,302_to_maintenance,no,cannot_enumerate_master_tapes
+BD15B,clymene_dolphin,https://cis.whoi.edu/science/B/whalesounds/masterFiles.cfm?MY=-1&SP=BD15B,302_to_maintenance,no,cannot_enumerate_master_tapes
+BE3C,long_finned_pilot_whale,https://cis.whoi.edu/science/B/whalesounds/masterFiles.cfm?MY=-1&SP=BE3C,302_to_maintenance,no,cannot_enumerate_master_tapes
+BE3D,short_finned_pilot_whale,https://cis.whoi.edu/science/B/whalesounds/masterFiles.cfm?MY=-1&SP=BE3D,302_to_maintenance,no,cannot_enumerate_master_tapes
+BD10A,melon_headed_whale,https://cis.whoi.edu/science/B/whalesounds/masterFiles.cfm?MY=-1&SP=BD10A,302_to_maintenance,no,cannot_enumerate_master_tapes
+BD6A,white_sided_dolphin,https://cis.whoi.edu/science/B/whalesounds/masterFiles.cfm?MY=-1&SP=BD6A,302_to_maintenance,no,cannot_enumerate_master_tapes
+BD3B,common_dolphin,https://cis.whoi.edu/science/B/whalesounds/masterFiles.cfm?MY=-1&SP=BD3B,302_to_maintenance,no,cannot_enumerate_master_tapes

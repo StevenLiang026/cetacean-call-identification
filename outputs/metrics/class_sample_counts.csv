@@ -1,0 +1,12 @@
+class_id,display_name,watkins_code,planned_role,mirror_count,extracted_count,selected
+spinner_dolphin,Spinner Dolphin,BD15L,primary,114,114,yes
+striped_dolphin,Striped Dolphin,BD15C,primary,81,81,yes
+long_finned_pilot_whale,Long-Finned Pilot Whale,BE3C,primary,70,70,yes
+short_finned_pilot_whale,Short-Finned Pilot Whale,BE3D,primary,67,67,yes
+clymene_dolphin,Clymene Dolphin,BD15B,primary,63,63,yes
+melon_headed_whale,Melon Headed Whale,BD10A,primary,63,63,yes
+white_sided_dolphin,White-sided Dolphin,BD6A,primary,55,55,yes
+common_dolphin,Common Dolphin,BD3B,primary,52,52,yes
+humpback_whale,Humpback Whale,AC2A,backup,64,0,no
+sperm_whale,Sperm Whale,BA2A,backup,75,0,no
+fin_whale,Fin Whale,AC1F,backup,50,0,no

@@ -1,0 +1,55 @@
+result_name: Watkins-only canonical result
+benchmark_type: watkins_only_canonical
+
+manifest: data/manifest.yaml
+splits: data/splits/seed_20260515_fold_assignments.csv
+run_id: primary_template_gbdt_discriminative
+seed: 20260515
+folds: 5
+max_per_class: 120
+
+expected_metrics:
+  accuracy: 0.8766
+  precision_macro: 0.8728
+  recall_macro: 0.8681
+  f1_macro: 0.8624
+tolerance: 0.001
+
+# Full-precision reference values used by reproduce (matches what was
+# bit-exact-reproduced on 2026-05-17 06:18:00).
+expected_metrics_full_precision:
+  accuracy: 0.8766144295556060
+  precision_macro: 0.8727784152025790
+  recall_macro: 0.8681100818900742
+  f1_macro: 0.8624153804396407
+
+config_hash_expected: fcc02543  # current code; the lock file records fc30f1d6, computed before six RunConfig fields were added on 2026-05-17 (identical metrics)
+n_samples_expected: 565
+
+lock_file: outputs/reports/final_result_lock.md
+lock_file_size_bytes: 4042
+lock_file_mtime: "2026-05-17 06:14:12"  # recorded on the original machine; not used when lock_file_sha256 is set
+lock_file_sha256: 817aa87385d44707099980f8ba85142815695abe7ef4f574b0a72522254f9e8b
+
+# Output dir for "reproduce" sub-tree — kept separate from the locked metrics.
+output_subtree: outputs/reproduce_watkins_only/
+
+dataset_caveat: |
+  This is the Watkins-only 8-class benchmark using the locked HF-mirror
+  copy of the Watkins Best-of subset (565 recordings). It is the
+  canonical result. No external supplement.
+
+required_source_summary: |
+  - 565 Watkins HF Best-of clips
+  - 8 acoustically similar delphinid classes
+  - HF mirror confit/wmms-parquet spot-checked against the WHOI Best-of
+    Wayback 2021 snapshot: 8 of 8 sampled clips match by a decimated-waveform
+    hash, and per-class counts are equal
+
+forbidden_claims:
+  - This result must NOT be confused with the expanded
+    Watkins+DCLDE result (acc 0.9574).
+  - No Watkins-only run reached the sprint target of 0.93 accuracy / 0.90 macro F1.
+  - The Watkins canonical citation is acc 0.8766 / macro F1 0.8624.
+
+audit_pointer: outputs/reports/reproducibility_audit.md

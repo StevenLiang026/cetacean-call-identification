@@ -1,0 +1,9 @@
+true \ pred,clymene_dolphin,common_dolphin,long_finned_pilot_whale,melon_headed_whale,short_finned_pilot_whale,spinner_dolphin,striped_dolphin,white_sided_dolphin
+clymene_dolphin,51,1,2,1,1,1,5,1
+common_dolphin,1,45,1,0,0,3,2,0
+long_finned_pilot_whale,0,0,64,0,4,0,2,0
+melon_headed_whale,0,1,1,61,0,0,0,0
+short_finned_pilot_whale,2,1,7,0,56,0,0,1
+spinner_dolphin,1,0,0,0,1,109,2,1
+striped_dolphin,2,1,0,1,0,0,76,1
+white_sided_dolphin,2,1,0,0,1,0,4,47

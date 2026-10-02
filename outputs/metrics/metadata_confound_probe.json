@@ -1,0 +1,115 @@
+{
+  "n_recordings": 565,
+  "n_folds": 5,
+  "k_neighbours": 7,
+  "mean_accuracy_over_folds": {
+    "majority_prior": 0.2028,
+    "duration_only_knn7": 0.3035,
+    "sample_rate_only_lookup": 0.5682,
+    "duration_plus_rate_knn7": 0.5649
+  },
+  "per_fold_accuracy": {
+    "majority_prior": [
+      0.1913,
+      0.1622,
+      0.1565,
+      0.2857,
+      0.2185
+    ],
+    "duration_only_knn7": [
+      0.3391,
+      0.2523,
+      0.2957,
+      0.2857,
+      0.3445
+    ],
+    "sample_rate_only_lookup": [
+      0.5217,
+      0.6126,
+      0.6609,
+      0.5333,
+      0.5126
+    ],
+    "duration_plus_rate_knn7": [
+      0.5391,
+      0.5766,
+      0.5478,
+      0.581,
+      0.5798
+    ]
+  },
+  "per_class": [
+    {
+      "class_id": "clymene_dolphin",
+      "n": 63,
+      "median_duration_s": 1.92,
+      "share_under_1s": 0.08,
+      "distinct_sample_rates": 6,
+      "top_sample_rate_hz": 166600,
+      "top_rate_share": 0.52
+    },
+    {
+      "class_id": "common_dolphin",
+      "n": 52,
+      "median_duration_s": 1.85,
+      "share_under_1s": 0.19,
+      "distinct_sample_rates": 4,
+      "top_sample_rate_hz": 81600,
+      "top_rate_share": 0.67
+    },
+    {
+      "class_id": "long_finned_pilot_whale",
+      "n": 70,
+      "median_duration_s": 1.38,
+      "share_under_1s": 0.27,
+      "distinct_sample_rates": 5,
+      "top_sample_rate_hz": 81920,
+      "top_rate_share": 0.44
+    },
+    {
+      "class_id": "melon_headed_whale",
+      "n": 63,
+      "median_duration_s": 0.68,
+      "share_under_1s": 0.67,
+      "distinct_sample_rates": 2,
+      "top_sample_rate_hz": 81920,
+      "top_rate_share": 0.83
+    },
+    {
+      "class_id": "short_finned_pilot_whale",
+      "n": 67,
+      "median_duration_s": 1.42,
+      "share_under_1s": 0.24,
+      "distinct_sample_rates": 6,
+      "top_sample_rate_hz": 40000,
+      "top_rate_share": 0.37
+    },
+    {
+      "class_id": "spinner_dolphin",
+      "n": 114,
+      "median_duration_s": 1.37,
+      "share_under_1s": 0.21,
+      "distinct_sample_rates": 3,
+      "top_sample_rate_hz": 80000,
+      "top_rate_share": 0.72
+    },
+    {
+      "class_id": "striped_dolphin",
+      "n": 81,
+      "median_duration_s": 1.35,
+      "share_under_1s": 0.28,
+      "distinct_sample_rates": 4,
+      "top_sample_rate_hz": 81600,
+      "top_rate_share": 0.47
+    },
+    {
+      "class_id": "white_sided_dolphin",
+      "n": 55,
+      "median_duration_s": 2.2,
+      "share_under_1s": 0.05,
+      "distinct_sample_rates": 5,
+      "top_sample_rate_hz": 80000,
+      "top_rate_share": 0.53
+    }
+  ]
+}

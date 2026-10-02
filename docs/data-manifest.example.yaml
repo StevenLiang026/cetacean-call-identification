@@ -1,0 +1,163 @@
+# docs/data-manifest.example.yaml
+#
+# EXAMPLE ONLY — documentation reference for the Phase 2 manifest schema.
+# This file is NOT consumed by any code path; it lives under docs/ to document the contract.
+#
+# The implementation-time manifest will live at:
+#   data/manifest.yaml   (not yet created; raw audio must remain OUTSIDE the repo)
+#
+# Field meanings: docs/data.md :: Phase 2 Manifest and Artifact Contract.
+
+schema_version: 1
+dataset_name: watkins-marine-mammal-defense-benchmark
+
+source:
+  primary_url: https://cis.whoi.edu/science/B/whalesounds/index.cfm
+  alternate_url: https://whoicf2.whoi.edu/science/B/whalesounds/index.cfm
+  news_release: https://www.whoi.edu/press-room/news-release/historic-marine-mammal-sound-archive-now-available-online/
+
+license:
+  academic_personal: free
+  commercial: prohibited
+
+credit_line: "Watkins Marine Mammal Sound Database, Woods Hole Oceanographic Institution and the New Bedford Whaling Museum."
+
+local_root: "data/raw/watkins"   # placeholder — set by user during T-101b
+created_at: "YYYY-MM-DDTHH:MM:SS"           # ISO 8601 — set when the real manifest is generated
+
+classes:
+  # ---- Primary benchmark (provisional 8; T-101c) ----
+  - class_id: spinner_dolphin
+    display_name: Spinner Dolphin
+    watkins_code: BD15L
+    group: stenella
+    planned_role: primary
+    indexed_best_of_count: 114
+    local_count: null            # to be filled by T-102
+    selected: true               # provisional; final after T-102
+    notes: "Stenella similar-species pair anchor."
+
+  - class_id: striped_dolphin
+    display_name: Striped Dolphin
+    watkins_code: BD15C
+    group: stenella
+    planned_role: primary
+    indexed_best_of_count: 81
+    local_count: null
+    selected: true
+    notes: ""
+
+  - class_id: long_finned_pilot_whale
+    display_name: Long-Finned Pilot Whale
+    watkins_code: BE3C
+    group: globicephala
+    planned_role: primary
+    indexed_best_of_count: 70
+    local_count: null
+    selected: true
+    notes: "Globicephala similar-species pair."
+
+  - class_id: short_finned_pilot_whale
+    display_name: Short-Finned Pilot Whale
+    watkins_code: BE3D
+    group: globicephala
+    planned_role: primary
+    indexed_best_of_count: 67
+    local_count: null
+    selected: true
+    notes: ""
+
+  - class_id: clymene_dolphin
+    display_name: Clymene Dolphin
+    watkins_code: BD15B
+    group: stenella
+    planned_role: primary
+    indexed_best_of_count: 63
+    local_count: null
+    selected: true
+    notes: ""
+
+  - class_id: melon_headed_whale
+    display_name: Melon Headed Whale
+    watkins_code: BD10A
+    group: peponocephala
+    planned_role: primary
+    indexed_best_of_count: 63
+    local_count: null
+    selected: true
+    notes: ""
+
+  - class_id: white_sided_dolphin
+    display_name: White-sided Dolphin
+    watkins_code: BD6A
+    group: lagenorhynchus
+    planned_role: primary
+    indexed_best_of_count: 55
+    local_count: null
+    selected: true
+    notes: ""
+
+  - class_id: common_dolphin
+    display_name: Common Dolphin
+    watkins_code: BD3B
+    group: delphinus
+    planned_role: primary
+    indexed_best_of_count: 52
+    local_count: null
+    selected: true
+    notes: ""
+
+  # ---- Backup pool (T-101c) — selected:false unless T-102 substitutes ----
+  - class_id: humpback_whale
+    display_name: Humpback Whale
+    watkins_code: AC2A
+    group: baleen
+    planned_role: backup
+    indexed_best_of_count: 64
+    local_count: null
+    selected: false
+    notes: "Backup; baleen — would weaken similar-species story if substituted in."
+
+  - class_id: sperm_whale
+    display_name: Sperm Whale
+    watkins_code: BA2A
+    group: physeter
+    planned_role: backup
+    indexed_best_of_count: 75
+    local_count: null
+    selected: false
+    notes: "Backup; click-only odontocete."
+
+  - class_id: fin_whale
+    display_name: Fin Whale
+    watkins_code: AC1F
+    group: baleen
+    planned_role: backup
+    indexed_best_of_count: 50
+    local_count: null
+    selected: false
+    notes: "Backup; baleen low-frequency moans."
+
+recordings:
+  # Example recording rows — PLACEHOLDERS ONLY. No real Watkins files exist locally yet.
+  - recording_id: spinner_dolphin__BD15L_0001
+    class_id: spinner_dolphin
+    source_subset: best_of                 # one of: best_of | all_cuts | master_tapes
+    relative_path: best_of/BD15L/BD15L_0001.wav
+    duration_s: 3.42
+    sample_rate_hz: 22050
+    format: wav                            # one of: wav | aif | flac | ...
+    quality_flags: []                      # e.g. ["short"], ["background_only"], ["clipped"]
+    split: fold_0                          # one of: train | val | test  OR  fold_0..fold_{k-1}
+
+  - recording_id: striped_dolphin__BD15C_0017
+    class_id: striped_dolphin
+    source_subset: best_of
+    relative_path: best_of/BD15C/BD15C_0017.wav
+    duration_s: 2.18
+    sample_rate_hz: 22050
+    format: wav
+    quality_flags: []
+    split: fold_2
+
+# End of example.
