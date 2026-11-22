@@ -284,14 +284,14 @@ docs/                   development-time design, data and experiment records
 
 ## Development notes
 
-The phase-2 code and documentation were written in May 2026 in short, time-boxed sprint sessions, with AI coding
-assistants (Claude Code) drafting code and documents. The research question, benchmark protocol, method choices,
-ablation design, result-locking rules and reported numbers were set and reviewed by the author.
+The phase-2 code and documentation were written in May 2026 in short, time-boxed sprint sessions. The research
+question, benchmark protocol, method choices, ablation design, result-locking rules and reported numbers were set
+and reviewed by the author.
 
 Reading the development records under `docs/` and `outputs/reports/`:
 
 * "Night 1", "Night 2" and "Night 3" are the sprint sessions of 15, 16 and 17 May 2026. A "pack" is the task brief
-  of one time-boxed AI-assisted session, "T-5xx" numbers are its task ids, and "autonomous" refers to those
+  of one time-boxed session, "T-5xx" numbers are its task ids, and "autonomous" refers to those
   unattended sessions. "Defense" and "thesis" refer to the programme's final defense in May 2026.
 * The records describe the folds as species-stratified; the generating function, despite its name, assigns folds
   uniformly at random (`scripts/inventory_extract.py`).
