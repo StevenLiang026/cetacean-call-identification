@@ -10,7 +10,7 @@ and a written account of what the numbers do and do not show.
 > 对数幅度谱做平移余弦匹配得到的相似度与谱图统计量,共 127 维,分类器为梯度提升树;附基线、单因素消融、神经网络对照、
 > 行为式泄漏测试与复现审计。
 > 第 5 节如实列出局限:物种与原始录音设备高度相关,只用原始采样率就能达到 0.57 的准确率,先验只有 0.20;基线开着去噪而
-> 规范模型关着;加入 DCLDE 片段的实验存在录音级泄漏,只作记录,不作性能声明。项目前期的 CNN-LSTM 阶段见文末 Project history。
+> 规范模型关着;加入 DCLDE 片段的实验存在录音级泄漏,只作记录,不作性能声明。项目前期的探索阶段见文末 Project history。
 
 | Watkins only · 565 recordings · 5 folds | Accuracy | Macro F1 |
 |---|---:|---:|
@@ -174,10 +174,14 @@ unchanged, while changing a training clip changes them. Four leaks injected into
 be reported (`test_detector_catches_injected_leaks`). The tests do not check how folds are built, and a leak that
 acts only through a selection that one test clip does not change can escape them.
 
-Audio is not distributed with this repository (license and size). Obtain it as described in `docs/data.md` and
-extract the Watkins clips with
+Audio is not distributed with this repository (license and size). The clips used here come from a community
+parquet mirror on Hugging Face (four shards, 1,697 rows in all, about 1.2 GB), used because the official WHOI hosts
+were under maintenance; the curators' terms (academic and personal use only; see the reposting caveat in
+`docs/data.md`) apply to anything downloaded from it. Download the mirror and extract the clips of the eight
+classes (565 recordings) with
 
 ```bash
+hf download confit/wmms-parquet --repo-type dataset --local-dir data/raw/watkins/hf_parquet
 python scripts/inventory_extract.py --hf-root data/raw/watkins/hf_parquet \
   --extract-root data/raw/watkins/extracted --project-root /tmp/scratch-project
 ```
@@ -258,17 +262,15 @@ locked fold file, without audio.
 ## Project history
 
 The work ran in two phases under a university student research training programme (SRTP, October 2024 to
-July 2026).
+May 2026).
 
-* **Phase 1, from October 2024: deep-learning classifier.** A four-person team led by the author built a 6-class
-  dataset of 3,000+ samples, doubled by time-stretch and noise-injection augmentation, with db4 wavelet 5-level
-  denoising and 40-dimensional MFCC plus first- and second-order deltas; compared against SVM, RF, CNN and LSTM
-  baselines, a CNN-LSTM fusion model raised accuracy from 83.6 % to 92.3 % under that phase's split. That code base
-  and dataset are **not** in this repository, and its numbers are not comparable with the tables above (different
-  classes, sample counts and split).
+* **Phase 1, from October 2024: exploratory work.** A four-person team led by the author explored classifiers on a
+  smaller 6-class dataset. That code base and dataset are **not** in this repository, and no result from that
+  phase is reported here.
 * **Phase 2, May 2026, this repository: locked benchmark.** The problem was re-posed as a closed-set benchmark on
   the Watkins database with a fixed fold file, a classical baseline, ablations, neural probes and a reproducibility
-  audit, so that every reported number has a run id and a re-run log behind it.
+  audit, so that every number in the result tables has a run id behind it, and the canonical model and the baseline
+  were re-run (`outputs/reproduce_watkins_only/`, `outputs/reproducibility_check/`, `outputs/baseline_recheck/`).
 
 ## Repository layout
 
@@ -317,8 +319,8 @@ Publication pass, October 2026. Changes relative to the development repository:
    uploaders of third-party mirrors were removed from `docs/`; dataset URLs keep their namespaces as sources.
 4. Wording: package metadata, code comments, docstrings, CLI help texts and the configs' result names, caveats,
    source summaries and forbidden claims were reworded or extended, and the canonical config's
-   `config_hash_expected` was updated as described above. In a few records and probe scripts, wording about the AI
-   assistant's permissions and model was neutralised, and a demo report notes that its clip was in the training data.
+   `config_hash_expected` was updated as described above. A few records and probe scripts were reworded, and a demo
+   report notes that its clip was in the training data.
 5. Tests: signature-only "leakage" checks were replaced by the behavioural tests of section 4; citations of the old
    checks in the records now point to them. A report test no longer writes into the repository, an argparse test
    exercises the real parser, the end-to-end audit tests that need audio skip without it, and two audit tests cover
@@ -333,8 +335,17 @@ Publication pass, October 2026. Changes relative to the development repository:
 8. Added: `scripts/metadata_confound_probe.py` with its outputs, `requirements-verified.txt`, and correction notes on
    the DCLDE leakage and on the 0.8135 baseline in the affected reports, the config and `docs/`.
 9. `scikit-learn` is capped below 1.11, where `SVC(probability=True)` is removed; `torch`, needed only by the CNN
-   probe, and `pyarrow` and `huggingface_hub`, needed only for data extraction, are optional extras of the package
-   (`requirements.txt` still installs the latter two).
+   probe, and `pyarrow` and `huggingface_hub`, needed only to download and extract the data, are optional extras of
+   the package (`requirements.txt` still installs the latter two).
+10. Revision of December 2026: `huggingface_hub` is now required at 0.34 or later, the first release that provides
+    the `hf` command used in section 4, and that section gained the download command; the license metadata is an
+    SPDX expression with `license-files`, built with setuptools 77 or later, because setuptools has deprecated the
+    table form and announced the end of its support for February 2027; the two `doctor` tests no longer depend on
+    being started inside a virtual environment; `requirements-verified.txt` was regenerated with Python 3.15.3;
+    correction notes dated December 2026 were added where records misquote the MLP probe, describe the mirror
+    check as byte-identical or infer a complete copy from equal file counts, and the docstring of
+    `scripts/cnn_probe.py` now names the feature set the probe uses; and this README's project dates, first-phase
+    description and sentence on re-runs were corrected.
 
 Apart from the path rewriting in item 1, no manifest record, label, fold assignment, model code path or locked
 metric was changed.

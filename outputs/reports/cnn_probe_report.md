@@ -6,6 +6,12 @@
 > The baseline preset also has spectral-subtraction denoising switched on, while the canonical model has it off.
 > See the top-level README, section 3.
 
+> **Correction (December 2026).** The probe's features are those of `primary_template_gbdt_strong` (templates
+> plus the 64-feature acoustic block), not the canonical model's. On that feature set HistGradientBoosting reaches
+> an accuracy of 0.8872 (`outputs/metrics/accuracy_sprint_summary.csv`), so like for like the best MLP is 3.6
+> accuracy points lower. The -0.0256 in the verdict compares its accuracy with the canonical model's 0.8766, which
+> uses different features.
+
 PyTorch was not installed in the project venv at that point, so the CPU-only probe uses scikit-learn's `MLPClassifier` on the locked champion's feature set (`discriminative templates` + `strong acoustic features`). This is **not** a convolutional architecture — it is a fully-connected MLP upper bound. Treat it as: 'can a small neural network on the same engineered features beat the GBDT champion?'.
 
 ## Setup

@@ -1,5 +1,10 @@
 # WHOI Best-of direct-page probe (2026-05-17 09:27)
 
+> **Correction (December 2026).** Point 1 of "What this validates" goes further than the evidence. Equal per-code
+> file counts show that the mirror holds as many files per class as the Best-of pages list; they do not show
+> that the contents are the same, so "a complete copy" is not established here. The content check that was made,
+> on 8 sampled files, is described in the note at the top of `outputs/reports/whoi_best_of_dedup_report.md`.
+
 ## Live WHOI server status
 
 | URL | curl response |

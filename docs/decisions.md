@@ -8,6 +8,13 @@
 > lock checks use SHA-256 rather than modification time; audio may live in the git-ignored `data/raw/` inside
 > the repository, and a manifest's `local_root` may be repository-relative.
 
+> **Correction (December 2026).** Where this file calls the mirror "byte-identical" or "byte-exact" with the WHOI
+> or Internet Archive copies, the wording is stronger than the check. Files were compared by the fingerprint of
+> `_decimated_waveform_hash` in `scripts/expand_inventory.py` (64 decimated samples rounded to 1e-3, plus sample
+> count and an energy bucket), for 8 sampled WHOI files and for the 200 Internet Archive files. All of them
+> matched and the per-class counts are equal; bytes were not compared, and the other WHOI files were not
+> fingerprinted.
+
 > **Reading guide:** Decisions D-001 through D-010 are **Accepted** under the defense-ready route (2026-05-15). The "Rejected / withdrawn / closed" tail preserves the audit trail for earlier proposals that were retired before this acceptance.
 
 ## 2026-05-15 — Defense-ready route accepted

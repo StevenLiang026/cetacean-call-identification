@@ -18,6 +18,16 @@ Three MLP configurations are tried per fold:
 All training uses the *outer training fold* only; the StandardScaler is
 fit on the outer training fold; the test fold is touched only at
 prediction time (same contract as the locked champion).
+
+Correction (December 2026): the features are those of the preset
+``primary_template_gbdt_strong`` (discriminative templates plus the 64-feature
+acoustic block), not those of the canonical model
+``primary_template_gbdt_discriminative``. Where this docstring and the report
+text written below say "the locked champion's feature set" or "the same
+features", read them accordingly; on the probe's features HistGradientBoosting
+reaches an accuracy of 0.8872. Re-running this script rewrites
+``outputs/reports/cnn_probe_report.md`` and drops the correction notes added
+to that file.
 """
 from __future__ import annotations
 
@@ -48,8 +58,9 @@ REPORT_MD = PROJECT_ROOT / "outputs" / "reports" / "cnn_probe_report.md"
 
 SEED = 20260515
 
-# We reuse the locked champion's feature pipeline (discriminative templates
-# + strong acoustic features), then swap GBDT for MLPClassifier.
+# We reuse the feature pipeline of primary_template_gbdt_strong (discriminative
+# templates + strong acoustic features; not the canonical model's feature set),
+# then swap GBDT for MLPClassifier.
 CFG = E.PRESETS["primary_template_gbdt_strong"]   # discriminative + use_strong_features
 
 

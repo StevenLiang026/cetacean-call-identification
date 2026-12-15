@@ -8,6 +8,13 @@
 > lock checks use SHA-256 rather than modification time; audio may live in the git-ignored `data/raw/` inside
 > the repository, and a manifest's `local_root` may be repository-relative.
 
+> **Correction (December 2026).** Where this file calls the mirror "byte-identical" or "byte-exact" with the WHOI
+> or Internet Archive copies, the wording is stronger than the check. Files were compared by the fingerprint of
+> `_decimated_waveform_hash` in `scripts/expand_inventory.py` (64 decimated samples rounded to 1e-3, plus sample
+> count and an energy bucket), for 8 sampled WHOI files and for the 200 Internet Archive files. All of them
+> matched and the per-class counts are equal; bytes were not compared, and the other WHOI files were not
+> fingerprinted.
+
 > **Status: No local Watkins data is present yet.** This document is the project's data-governance contract — it must be in place *before* any audio is downloaded so raw recordings land outside the repo and the license terms are honored. No data has been downloaded or inspected by this project.
 
 ## Dataset of record

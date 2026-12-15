@@ -1,5 +1,11 @@
 # WHOI Best-of dedup report (2026-05-17)
 
+> **Correction (December 2026).** "Byte-identical", "byte-exact", "lossless replica" and "proves" below overstate
+> this check. It compares a fingerprint of 64 decimated samples rounded to 1e-3, plus sample count and an energy
+> bucket, on one Wayback file per species code. What it shows: 8 of 8 sampled files have a fingerprint match in
+> the mirror, and the per-code file counts are equal. Bytes were not compared, and the other files were not
+> fingerprinted.
+
 ## Method
 
 1. For each of the 8 target codes, retrieved the WHOI Best-of page from

@@ -4,6 +4,10 @@
 > an earlier run capped at 80 clips per class (530 recordings). On the 565 recordings used elsewhere the
 > baseline is 0.8233. See the top-level README, section 3.
 
+> **Correction (December 2026).** "Byte-identical" in the table below means a match by the decimated-waveform
+> fingerprint of `scripts/expand_inventory.py` (64 samples rounded to 1e-3, sample count, energy bucket) for all
+> 200 Internet Archive files; bytes were not compared.
+
 ## TL;DR
 
 **No new data was added.** All accessible sources either had no new recordings

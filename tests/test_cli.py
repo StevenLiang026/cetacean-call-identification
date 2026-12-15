@@ -112,13 +112,24 @@ def test_verify_lock_unchanged_flags_mtime_drift():
 
 # ---- cli_commands.cmd_doctor --------------------------------------------
 
-def test_cmd_doctor_watkins_passes():
+def _pretend_virtualenv(monkeypatch) -> None:
+    """Let doctor's virtual-environment check pass whatever interpreter runs the tests.
+
+    The check compares ``sys.prefix`` with ``sys.base_prefix``. Under conda or a system Python the two
+    are equal, and the two tests below would fail for a reason unrelated to the repository.
+    """
+    monkeypatch.setattr(sys, "base_prefix", sys.prefix + "-base", raising=False)
+
+
+def test_cmd_doctor_watkins_passes(monkeypatch):
+    _pretend_virtualenv(monkeypatch)
     args = _make_args(config=str(WATKINS_CFG))
     rc = C.cmd_doctor(args)
     assert rc == 0
 
 
-def test_cmd_doctor_expanded_passes():
+def test_cmd_doctor_expanded_passes(monkeypatch):
+    _pretend_virtualenv(monkeypatch)
     args = _make_args(config=str(EXPANDED_CFG))
     rc = C.cmd_doctor(args)
     assert rc == 0

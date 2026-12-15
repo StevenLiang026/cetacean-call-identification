@@ -8,6 +8,13 @@
 > lock checks use SHA-256 rather than modification time; audio may live in the git-ignored `data/raw/` inside
 > the repository, and a manifest's `local_root` may be repository-relative.
 
+> **Correction (December 2026).** Where this file calls the mirror "byte-identical" or "byte-exact" with the WHOI
+> or Internet Archive copies, the wording is stronger than the check. Files were compared by the fingerprint of
+> `_decimated_waveform_hash` in `scripts/expand_inventory.py` (64 decimated samples rounded to 1e-3, plus sample
+> count and an energy bucket), for 8 sampled WHOI files and for the 200 Internet Archive files. All of them
+> matched and the per-class counts are equal; bytes were not compared, and the other WHOI files were not
+> fingerprinted.
+
 > **Status:** Plan only. No experiments have run. Output artifact paths are reserved by `docs/data.md::Phase 2 Manifest and Artifact Contract`. This document defines *which* runs will populate those paths, *what* each run produces, and *which* figures and tables the defense report draws from.
 
 ## Run IDs
@@ -293,6 +300,13 @@ small fully-connected neural network does not unlock additional accuracy
 relative to GBDT; a true CNN learning features from scratch is the only
 remaining algorithmic lever. Full table:
 `outputs/reports/cnn_probe_report.md`.
+
+> **Correction (December 2026).** The macro F1 of `mlp_wide` is 0.8346, not 0.8403
+> (`outputs/metrics/cnn_probe_summary.csv`). The probe's features are those of `primary_template_gbdt_strong`
+> (templates plus the 64-feature acoustic block), on which HistGradientBoosting reaches an accuracy of 0.8872
+> (`outputs/metrics/accuracy_sprint_summary.csv`); the 0.8766 quoted above is the accuracy of the canonical
+> model, which uses different features. Like for like, the MLP is 3.6 accuracy points below
+> HistGradientBoosting.
 
 ## Accuracy sprint (2026-05-17, started 06:32)
 

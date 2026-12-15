@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,8 @@ version = "0.1.0"
 description = "Species identification of acoustically similar delphinids: a locked Watkins benchmark with template matching and gradient boosting"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "numpy>=1.24",
     "scipy>=1.10",
@@ -24,7 +25,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=7.4"]
 probe = ["torch"]
-data = ["pyarrow>=12.0", "huggingface_hub>=0.20"]
+data = ["pyarrow>=12.0", "huggingface_hub>=0.34"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
